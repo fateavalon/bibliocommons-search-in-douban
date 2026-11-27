@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Book } from "../types";
+import { loadBookIntro } from "../bookIntros";
 import { coverUrl, ratingColor, stars } from "../utils";
 import { TagChip } from "./TagChip";
 import styles from "./BookModal.module.css";
@@ -12,6 +13,8 @@ interface Props {
 export function BookModal({ book, onClose }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const prevSrcRef = useRef("");
+  const [intro, setIntro] = useState("");
+  const [introStatus, setIntroStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -26,6 +29,31 @@ export function BookModal({ book, onClose }: Props) {
       document.removeEventListener("keydown", onKey);
     };
   }, [book, onClose]);
+
+  useEffect(() => {
+    let active = true;
+    if (!book?.di) {
+      setIntro("");
+      setIntroStatus("idle");
+      return () => { active = false; };
+    }
+
+    setIntro("");
+    setIntroStatus("loading");
+    loadBookIntro(book)
+      .then((value) => {
+        if (!active) return;
+        setIntro(value);
+        setIntroStatus("ready");
+      })
+      .catch(() => {
+        if (!active) return;
+        setIntro("");
+        setIntroStatus("error");
+      });
+
+    return () => { active = false; };
+  }, [book]);
 
   if (!book) return null;
 
@@ -109,10 +137,14 @@ export function BookModal({ book, onClose }: Props) {
           </div>
         </div>
 
-        {b.intro && (
+        {(introStatus === "loading" || introStatus === "error" || intro) && (
           <div className={styles.section}>
             <div className={styles.sectionTitle}>内容简介</div>
-            <div className={styles.intro}>{b.intro}</div>
+            <div className={styles.intro}>
+              {introStatus === "loading" && "简介加载中…"}
+              {introStatus === "error" && "简介暂时无法加载。"}
+              {introStatus === "ready" && intro}
+            </div>
           </div>
         )}
 

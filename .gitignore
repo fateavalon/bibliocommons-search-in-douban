@@ -23,3 +23,6 @@ build/
 !.dev.vars.example
 .env*
 !.env.example
+
+# Local crawler, caches, and generated intermediate data
+crawler/

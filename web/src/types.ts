@@ -24,7 +24,6 @@ export interface Book {
   smrid?: string; // SMCL record id
   wr?: number;   // weighted rating
   lib?: string;  // "L", "S", "M" combinations
-  intro?: string;
   _i?: number;   // runtime index
 }
 
