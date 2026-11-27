@@ -1,5 +1,6 @@
 import type { FilterState } from "../types";
 import { HonorAutocomplete } from "./HonorAutocomplete";
+import { FilterAutocomplete } from "./FilterAutocomplete";
 import styles from "./AdvancedFilters.module.css";
 
 interface Props {
@@ -92,17 +93,31 @@ export function AdvancedFilters({
 
         <div className={styles.group}>
           <label>标签</label>
-          <select
+          <FilterAutocomplete
+            options={tagOptions.map((option) => ({
+              value: option.tag,
+              label: option.tag,
+              count: option.count,
+            }))}
             value={filters.tag}
-            onChange={(e) => onChange({ tag: e.target.value, page: 1 })}
-          >
-            <option value="">全部标签</option>
-            {tagOptions.map((o) => (
-              <option key={o.tag} value={o.tag}>
-                {o.tag} ({o.count})
-              </option>
-            ))}
-          </select>
+            onChange={(tag) => onChange({ tag, page: 1 })}
+            placeholder="输入搜索标签..."
+          />
+        </div>
+
+        <div className={styles.group}>
+          <label>入库状态</label>
+          <div className={styles.checkRow}>
+            <input
+              type="checkbox"
+              id="newOnly"
+              checked={filters.newOnly}
+              onChange={(e) => onChange({ newOnly: e.target.checked, page: 1 })}
+            />
+            <label className={styles.checkLabel} htmlFor="newOnly">
+              仅显示本次新入库
+            </label>
+          </div>
         </div>
 
         <div className={styles.group}>

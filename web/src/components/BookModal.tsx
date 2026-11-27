@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { Book } from "../types";
 import { loadBookIntro } from "../bookIntros";
-import { coverUrl, ratingColor, stars } from "../utils";
+import { coverUrl, formatCatalogDate, ratingColor, stars } from "../utils";
+import { getBooksMeta, isNewArrival } from "../hooks/useBooks";
+import { NewArrivalBadge } from "./NewArrivalBadge";
 import { TagChip } from "./TagChip";
 import styles from "./BookModal.module.css";
 
@@ -62,6 +64,7 @@ export function BookModal({ book, onClose }: Props) {
   const rc = parseInt(b.rc || "0") || 0;
   const imgSrc = b.cv ? coverUrl(b.cv) : "";
   const author = b.a || b.oa || "";
+  const isNew = isNewArrival(b, getBooksMeta());
   const press = b.press || b.pub || "";
   const honors = b.h
     ? b.h.split(" | ").map((s) => s.trim()).filter(Boolean)
@@ -83,6 +86,7 @@ export function BookModal({ book, onClose }: Props) {
   if (b.pr) meta.push({ label: "定价", value: b.pr });
   if (b.bs) meta.push({ label: "丛书", value: b.bs });
   if (b.isbn) meta.push({ label: "ISBN", value: b.isbn });
+  if (b.ad) meta.push({ label: "入库日期", value: formatCatalogDate(b.ad) });
 
   return (
     <div
@@ -110,7 +114,10 @@ export function BookModal({ book, onClose }: Props) {
                 ))}
               </div>
             )}
-            <div className={styles.title}>{b.t || b.ot || ""}</div>
+            <div className={styles.title}>
+              {b.t || b.ot || ""}
+              {isNew && <NewArrivalBadge date={b.ad} />}
+            </div>
             {b.sub && <div className={styles.subtitle}>{b.sub}</div>}
             <div className={styles.meta}>
               {meta.map((m) => (

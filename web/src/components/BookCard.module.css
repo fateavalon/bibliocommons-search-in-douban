@@ -25,7 +25,9 @@
   line-height: 1.3;
 }
 .info { padding: 8px 0 0; }
+.titleRow { display: flex; align-items: flex-start; gap: 2px; }
 .title {
+  flex: 1; min-width: 0;
   font-size: 0.82rem; font-weight: 600; color: var(--text);
   line-height: 1.3; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical;

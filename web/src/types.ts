@@ -24,7 +24,15 @@ export interface Book {
   smrid?: string; // SMCL record id
   wr?: number;   // weighted rating
   lib?: string;  // "L", "S", "M" combinations
+  ad?: string;   // first added to the catalog (ISO date)
   _i?: number;   // runtime index
+}
+
+export interface BooksMeta {
+  updatedAt: string;
+  previousUpdatedAt: string | null;
+  addedCount: number;
+  runId?: string;
 }
 
 export type SortCol =
@@ -48,6 +56,7 @@ export interface FilterState {
   tag: string;
   banner: string;
   honorOnly: boolean;
+  newOnly: boolean;
   libLinkplus: boolean;
   libSccl: boolean;
   libSmcl: boolean;
@@ -68,6 +77,7 @@ export const DEFAULT_FILTERS: FilterState = {
   tag: "",
   banner: "",
   honorOnly: false,
+  newOnly: false,
   libLinkplus: true,
   libSccl: true,
   libSmcl: true,

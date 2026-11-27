@@ -2,6 +2,8 @@ import type { Book, SortCol, SortDir } from "../types";
 import { RatingBadge } from "./RatingBadge";
 import { TagChip } from "./TagChip";
 import { HonorTag } from "./HonorTag";
+import { NewArrivalBadge } from "./NewArrivalBadge";
+import { getBooksMeta, isNewArrival } from "../hooks/useBooks";
 import styles from "./BookTable.module.css";
 
 interface Props {
@@ -12,6 +14,7 @@ interface Props {
   onOpenModal: (idx: number) => void;
   onTagClick: (tag: string) => void;
   onBannerClick: (banner: string) => void;
+  onNewArrivalClick: () => void;
 }
 
 const COLUMNS: { key: SortCol; label: string }[] = [
@@ -35,6 +38,7 @@ export function BookTable({
   onOpenModal,
   onTagClick,
   onBannerClick,
+  onNewArrivalClick,
 }: Props) {
   return (
     <div className={styles.tableWrap}>
@@ -63,6 +67,7 @@ export function BookTable({
               onOpenModal={onOpenModal}
               onTagClick={onTagClick}
               onBannerClick={onBannerClick}
+              onNewArrivalClick={onNewArrivalClick}
             />
           ))}
         </tbody>
@@ -76,16 +81,19 @@ function BookRow({
   onOpenModal,
   onTagClick,
   onBannerClick,
+  onNewArrivalClick,
 }: {
   book: Book;
   onOpenModal: (idx: number) => void;
   onTagClick: (tag: string) => void;
   onBannerClick: (banner: string) => void;
+  onNewArrivalClick: () => void;
 }) {
   const r = parseFloat(b.r || "0") || 0;
   const rc = parseInt(b.rc || "0") || 0;
   const title = b.t || b.ot || "";
   const author = b.a || b.oa || "";
+  const isNew = isNewArrival(b, getBooksMeta());
 
   const honors = b.h
     ? b.h
@@ -113,6 +121,9 @@ function BookRow({
         >
           {title}
         </a>
+        {isNew && (
+          <NewArrivalBadge date={b.ad} onClick={onNewArrivalClick} />
+        )}
         {honors.map((h, i) => (
           <HonorTag key={i} text={h} onClick={onBannerClick} />
         ))}

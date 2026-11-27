@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "validate:data": "node scripts/validate-books-data.mjs",
     "build": "tsc && vite build",
     "build:cf": "tsc && VITE_BASE=/ vite build",
     "build:gh": "tsc && VITE_BASE=/bibliocommons-search-in-douban/ vite build",

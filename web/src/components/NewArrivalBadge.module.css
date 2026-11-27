@@ -1,0 +1,10 @@
+.badge {
+  display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 7px;
+  border: 1px solid #ef4444; border-radius: 999px;
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #b91c1c; font: inherit; font-size: 0.68rem; font-weight: 700;
+  line-height: 1.5; vertical-align: middle; white-space: nowrap;
+}
+button.badge { cursor: pointer; }
+button.badge:hover { background: #ef4444; color: #fff; }
+.compact { margin-left: 4px; padding: 0 5px; font-size: 0.62rem; }

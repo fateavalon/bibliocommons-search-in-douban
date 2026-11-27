@@ -1,6 +1,8 @@
 import type { Book } from "../types";
 import { coverUrl } from "../utils";
 import { RatingBadge } from "./RatingBadge";
+import { NewArrivalBadge } from "./NewArrivalBadge";
+import { getBooksMeta, isNewArrival } from "../hooks/useBooks";
 import styles from "./BookCard.module.css";
 
 interface Props {
@@ -14,6 +16,7 @@ export function BookCard({ book, onClick, badgeText }: Props) {
   const title = book.t || book.ot || "";
   const author = book.a || book.oa || "";
   const imgSrc = coverUrl(book.cv);
+  const isNew = isNewArrival(book, getBooksMeta());
 
   return (
     <div className={styles.card} onClick={() => onClick(book)}>
@@ -28,8 +31,11 @@ export function BookCard({ book, onClick, badgeText }: Props) {
         )}
       </div>
       <div className={styles.info}>
-        <div className={styles.title} title={title}>
-          {title}
+        <div className={styles.titleRow}>
+          <div className={styles.title} title={title}>
+            {title}
+          </div>
+          {isNew && <NewArrivalBadge date={book.ad} compact />}
         </div>
         <div className={styles.author} title={author}>
           {author}

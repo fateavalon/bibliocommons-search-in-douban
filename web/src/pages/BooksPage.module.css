@@ -3,6 +3,10 @@
   text-align: center; color: var(--text2); font-size: 0.875rem;
   margin-bottom: 16px;
 }
+.updateMeta {
+  display: block; margin-top: 5px; color: var(--text);
+  font-size: 0.8rem; font-weight: 600;
+}
 .toolbar {
   display: flex; gap: 8px; margin-bottom: 16px;
   flex-wrap: wrap; align-items: center; justify-content: space-between;

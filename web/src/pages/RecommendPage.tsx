@@ -6,9 +6,10 @@ import { BookCardRow } from "../components/BookCardRow";
 import { BookModal } from "../components/BookModal";
 import { TagChip } from "../components/TagChip";
 import styles from "./RecommendPage.module.css";
+import { formatCatalogDateShort } from "../utils";
 
 export function RecommendPage() {
-  const { newHighRated, top250, bannerSections, hiddenGems, topTags } =
+  const { newHighRated, newArrivalHighRated, top250, bannerSections, hiddenGems, topTags } =
     useRecommendations();
   const allBooks = getAllBooks();
   const [modalBook, setModalBook] = useState<Book | null>(null);
@@ -31,6 +32,14 @@ export function RecommendPage() {
         books={newHighRated}
         onCardClick={openModal}
         getBadge={(b) => b.pd || b.y || undefined}
+      />
+
+      <BookCardRow
+        title="新入库高分图书"
+        linkTo="#/?new=1&rmin=8.5&cmin=20"
+        books={newArrivalHighRated}
+        onCardClick={openModal}
+        getBadge={(b) => b.ad ? `入库 ${formatCatalogDateShort(b.ad)}` : undefined}
       />
 
       <BookCardRow

@@ -1,8 +1,35 @@
 import { useMemo } from "react";
-import type { Book, FilterState } from "../types";
+import type { Book, BooksMeta, FilterState } from "../types";
 import { sortBooks } from "../utils";
 
 let _allBooks: Book[] | null = null;
+
+const EMPTY_META: BooksMeta = {
+  updatedAt: "",
+  previousUpdatedAt: null,
+  addedCount: 0,
+};
+
+export function getBooksMeta(): BooksMeta {
+  return window.BOOKS_META || EMPTY_META;
+}
+
+export function isNewArrival(
+  book: Book,
+  meta: BooksMeta = getBooksMeta(),
+): boolean {
+  if (!book.ad || !meta.previousUpdatedAt || !meta.updatedAt) return false;
+  const addedAt = Date.parse(book.ad);
+  const previousUpdatedAt = Date.parse(meta.previousUpdatedAt);
+  const updatedAt = Date.parse(meta.updatedAt);
+  return (
+    Number.isFinite(addedAt) &&
+    Number.isFinite(previousUpdatedAt) &&
+    Number.isFinite(updatedAt) &&
+    addedAt > previousUpdatedAt &&
+    addedAt <= updatedAt
+  );
+}
 
 export function getAllBooks(): Book[] {
   if (_allBooks) return _allBooks;
@@ -15,6 +42,7 @@ export function getAllBooks(): Book[] {
 }
 
 function filterBooks(books: Book[], f: FilterState): Book[] {
+  const meta = getBooksMeta();
   const q = f.query.toLowerCase().trim();
   const rMin = f.ratingMin ? parseFloat(f.ratingMin) : null;
   const rMax = f.ratingMax ? parseFloat(f.ratingMax) : null;
@@ -44,6 +72,7 @@ function filterBooks(books: Book[], f: FilterState): Book[] {
     if (f.tag && (!b.tags || !b.tags.split(" / ").includes(f.tag)))
       return false;
     if (f.honorOnly && !b.h) return false;
+    if (f.newOnly && !isNewArrival(b, meta)) return false;
     if (f.banner && (!b.h || !b.h.includes(f.banner))) return false;
     if (!libAll) {
       const lib = b.lib || "";

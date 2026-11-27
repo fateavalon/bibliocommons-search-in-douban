@@ -1,0 +1,30 @@
+.wrap { position: relative; }
+.input {
+  width: 100%; box-sizing: border-box;
+  padding: 5px 30px 5px 8px; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 0.8rem; background: var(--card); color: var(--text);
+  outline: none;
+}
+.input:focus { border-color: var(--accent); }
+.clear {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--text2); font-size: 1rem; cursor: pointer;
+}
+.clear:hover { background: #f3f4f6; color: var(--text); }
+.dropdown {
+  position: absolute; left: 0; top: calc(100% + 1px); width: 100%;
+  max-height: 240px; overflow-y: auto; background: var(--card);
+  border: 1px solid var(--border); border-radius: 4px;
+  z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.item {
+  padding: 6px 10px; font-size: 0.8rem; cursor: pointer;
+  color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.item:hover, .active, .item[aria-selected="true"] { background: var(--accent); color: #fff; }
+.count { color: var(--text2); font-size: 0.72rem; margin-left: 4px; }
+.item:hover .count, .active .count, .item[aria-selected="true"] .count {
+  color: rgba(255,255,255,0.75);
+}
+.empty { padding: 8px 10px; font-size: 0.8rem; color: var(--text2); }

@@ -1,7 +1,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FilterProvider, useFilters, useFilterDispatch } from "../context/FilterContext";
-import { useBooks, useTagOptions, useBannerOptions, getAllBooks } from "../hooks/useBooks";
+import { useBooks, useTagOptions, useBannerOptions, getAllBooks, getBooksMeta } from "../hooks/useBooks";
 import { readInitialFromSearch, useSyncUrl } from "../hooks/useUrlState";
 import type { FilterState, SortCol } from "../types";
 import { SearchBar } from "../components/SearchBar";
@@ -10,6 +10,7 @@ import { BookTable } from "../components/BookTable";
 import { Pagination } from "../components/Pagination";
 import { BookModal } from "../components/BookModal";
 import styles from "./BooksPage.module.css";
+import { formatCatalogDate } from "../utils";
 
 export function BooksPage() {
   const [searchParams] = useSearchParams();
@@ -33,6 +34,7 @@ function BooksPageInner() {
   const { paged, totalPages, total, filteredCount } = useBooks(filters);
   const tagOptions = useTagOptions();
   const bannerOptions = useBannerOptions();
+  const meta = getBooksMeta();
 
   const [advOpen, setAdvOpen] = useState(() => countActive(filters) > 0);
 
@@ -90,6 +92,11 @@ function BooksPageInner() {
     <div className={styles.container}>
       <div className={styles.subtitle}>
         大陆出版 · {minYear}年至今 · 共 {total} 本有评分图书
+        {meta.updatedAt && (
+          <span className={styles.updateMeta}>
+            上次更新：{formatCatalogDate(meta.updatedAt)} · 新增 {meta.addedCount.toLocaleString()} 本
+          </span>
+        )}
       </div>
 
       <SearchBar
@@ -145,6 +152,10 @@ function BooksPageInner() {
         onOpenModal={(idx) => set({ modalBookIdx: idx })}
         onTagClick={handleTagClick}
         onBannerClick={handleBannerClick}
+        onNewArrivalClick={() => {
+          set({ newOnly: true, page: 1 });
+          if (!advOpen) setAdvOpen(true);
+        }}
       />
 
       <Pagination
@@ -171,6 +182,7 @@ function countActive(f: FilterState): number {
   if (f.tag) n++;
   if (f.banner) n++;
   if (f.honorOnly) n++;
+  if (f.newOnly) n++;
   if (!f.libLinkplus || !f.libSccl || !f.libSmcl) n++;
   return n;
 }

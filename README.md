@@ -3,7 +3,7 @@
 这个仓库包含两个互补的小项目：
 
 1. `bibliocommons-search.user.js`：运行在浏览器里的 Tampermonkey userscript，把豆瓣图书页的 **ISBN/标题** 提取出来并去查馆藏（BiblioCommons + LINK+）。
-2. `web/`：一个 React + Vite 的网页前端，用于展示/筛选中文图书的豆瓣评分相关排行与推荐（书目数据由 `web/public/books_data.js` 驱动，简介按需从 `web/public/books_intro.js` 加载）。
+2. `web/`：一个 React + Vite 的网页前端，用于展示/筛选中文图书的豆瓣评分相关排行与推荐（书目、首次入库日期和更新元数据由 `web/public/books_data.js` 驱动，简介按需从 `web/public/books_intro.js` 加载）。
 
 ## 1) Tampermonkey userscript（馆藏搜索）
 
@@ -44,10 +44,12 @@
 
 ### 它在做什么
 
-- 首屏加载书目与评分数据：`web/public/books_data.js`
+- 首屏加载书目、评分、首次入库日期与最近更新信息：`web/public/books_data.js`
 - 打开图书详情时按需加载简介：`web/public/books_intro.js`
 - 提供检索、筛选、分页与详情弹窗等交互
 - 路由使用 `HashRouter`（页面内的 `#/` 路由）
+
+本地月度抓取工具放在被 Git 忽略的 `crawler/` 目录。三个馆藏来源会并行抓取，全部成功后才统一查询豆瓣；豆瓣结果（包括未找到和零评分）会逐条写入本地缓存，后续运行默认只查询缓存中没有的新 ISBN。
 
 ### 本地开发
 

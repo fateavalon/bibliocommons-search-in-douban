@@ -13,6 +13,7 @@ function stateToParams(f: FilterState): URLSearchParams {
   if (f.tag) p.set("tag", f.tag);
   if (f.banner) p.set("hb", f.banner);
   if (f.honorOnly) p.set("hon", "1");
+  if (f.newOnly) p.set("new", "1");
   if (!f.libLinkplus) p.set("noL", "1");
   if (!f.libSccl) p.set("noS", "1");
   if (!f.libSmcl) p.set("noM", "1");
@@ -47,6 +48,7 @@ export function readInitialFromSearch(search: URLSearchParams): Partial<FilterSt
   const hb = search.get("hb");
   if (hb) s.banner = hb;
   if (search.get("hon") === "1") s.honorOnly = true;
+  if (search.get("new") === "1") s.newOnly = true;
   if (search.get("noL") === "1") s.libLinkplus = false;
   if (search.get("noS") === "1") s.libSccl = false;
   if (search.get("noM") === "1") s.libSmcl = false;

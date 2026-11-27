@@ -33,6 +33,25 @@ export function stars(r: number): string {
   return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
+export function formatCatalogDate(value: string | null | undefined): string {
+  if (!value) return "";
+  const day = value.slice(0, 10);
+  const parts = day.split("-").map(Number);
+  if (parts.length === 3 && parts.every(Number.isFinite)) {
+    return `${parts[0]}年${parts[1]}月${parts[2]}日`;
+  }
+  return value;
+}
+
+export function formatCatalogDateShort(value: string | null | undefined): string {
+  if (!value) return "";
+  const parts = value.slice(0, 10).split("-").map(Number);
+  if (parts.length === 3 && parts.every(Number.isFinite)) {
+    return `${parts[1]}/${parts[2]}`;
+  }
+  return value;
+}
+
 const BANNER_RE = /No\.\d+\s+(.+)/;
 
 export function parseBannerName(honor: string): string {

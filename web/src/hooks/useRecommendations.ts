@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Book } from "../types";
-import { getAllBooks } from "./useBooks";
+import { getAllBooks, getBooksMeta, isNewArrival } from "./useBooks";
 
 const TOP250_BANNER = "豆瓣图书Top250";
 const RANK_RE = /No\.(\d+)/;
@@ -26,6 +26,7 @@ export interface BannerSection {
 
 export interface Recommendations {
   newHighRated: Book[];
+  newArrivalHighRated: Book[];
   top250: Book[];
   bannerSections: BannerSection[];
   hiddenGems: Book[];
@@ -34,11 +35,15 @@ export interface Recommendations {
 
 export function useRecommendations(): Recommendations {
   const allBooks = getAllBooks();
-  return useMemo(() => compute(allBooks), [allBooks]);
+  const meta = getBooksMeta();
+  return useMemo(() => compute(allBooks, meta), [allBooks, meta]);
 }
 
-function compute(allBooks: Book[]): Recommendations {
-  const currentYear = new Date().getFullYear();
+export function compute(allBooks: Book[], meta = getBooksMeta()): Recommendations {
+  const updatedYear = new Date(meta.updatedAt).getUTCFullYear();
+  const currentYear = Number.isFinite(updatedYear)
+    ? updatedYear
+    : new Date().getFullYear();
 
   // --- 高分新书 ---
   const newHighRated = allBooks
@@ -47,6 +52,16 @@ function compute(allBooks: Book[]): Recommendations {
       const r = parseFloat(b.r || "0") || 0;
       const rc = parseInt(b.rc || "0") || 0;
       return y >= currentYear - 1 && r >= 8.5 && rc >= 50;
+    })
+    .sort((a, b) => (b.wr ?? 0) - (a.wr ?? 0))
+    .slice(0, 20);
+
+  // --- 本次新入库的高分图书 ---
+  const newArrivalHighRated = allBooks
+    .filter((b) => {
+      const r = parseFloat(b.r || "0") || 0;
+      const rc = parseInt(b.rc || "0") || 0;
+      return isNewArrival(b, meta) && r >= 8.5 && rc >= 20;
     })
     .sort((a, b) => (b.wr ?? 0) - (a.wr ?? 0))
     .slice(0, 20);
@@ -132,5 +147,5 @@ function compute(allBooks: Book[]): Recommendations {
     .slice(0, 20)
     .map(([tag, count]) => ({ tag, count }));
 
-  return { newHighRated, top250, bannerSections, hiddenGems, topTags };
+  return { newHighRated, newArrivalHighRated, top250, bannerSections, hiddenGems, topTags };
 }
