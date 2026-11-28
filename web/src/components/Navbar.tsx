@@ -1,7 +1,9 @@
 import { NavLink } from "react-router-dom";
+import { useReadingList } from "../hooks/useReadingList";
 import styles from "./Navbar.module.css";
 
 export function Navbar() {
+  const { count } = useReadingList();
   return (
     <nav className={styles.nav}>
       <div className={styles.inner}>
@@ -23,6 +25,15 @@ export function Navbar() {
             }
           >
             推荐
+          </NavLink>
+          <NavLink
+            to="/saved"
+            className={({ isActive }) =>
+              `${styles.link} ${isActive ? styles.active : ""}`
+            }
+          >
+            我的书单
+            {count > 0 && <span className={styles.count}>{count}</span>}
           </NavLink>
         </div>
       </div>

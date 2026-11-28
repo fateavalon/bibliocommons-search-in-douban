@@ -3,6 +3,7 @@ import { coverUrl } from "../utils";
 import { RatingBadge } from "./RatingBadge";
 import { NewArrivalBadge } from "./NewArrivalBadge";
 import { getBooksMeta, isNewArrival } from "../hooks/useBooks";
+import { BookmarkButton } from "./BookmarkButton";
 import styles from "./BookCard.module.css";
 
 interface Props {
@@ -21,6 +22,7 @@ export function BookCard({ book, onClick, badgeText }: Props) {
   return (
     <div className={styles.card} onClick={() => onClick(book)}>
       <div className={styles.coverWrap}>
+        <BookmarkButton isbn={book.isbn} variant="overlay" />
         {imgSrc ? (
           <img className={styles.cover} src={imgSrc} alt={title} loading="lazy" />
         ) : (

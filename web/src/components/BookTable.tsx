@@ -4,6 +4,7 @@ import { TagChip } from "./TagChip";
 import { HonorTag } from "./HonorTag";
 import { NewArrivalBadge } from "./NewArrivalBadge";
 import { getBooksMeta, isNewArrival } from "../hooks/useBooks";
+import { BookmarkButton } from "./BookmarkButton";
 import styles from "./BookTable.module.css";
 
 interface Props {
@@ -45,6 +46,7 @@ export function BookTable({
       <table className={styles.table}>
         <thead>
           <tr>
+            <th className={`${styles.th} ${styles.colBookmark}`} aria-label="书签" />
             {COLUMNS.map((c) => (
               <th
                 key={c.key}
@@ -111,6 +113,9 @@ function BookRow({
 
   return (
     <tr className={styles.row}>
+      <td className={styles.colBookmark}>
+        <BookmarkButton isbn={b.isbn} />
+      </td>
       <td className={styles.colTitle}>
         <a
           href="#"

@@ -5,6 +5,7 @@ import { coverUrl, formatCatalogDate, ratingColor, stars } from "../utils";
 import { getBooksMeta, isNewArrival } from "../hooks/useBooks";
 import { NewArrivalBadge } from "./NewArrivalBadge";
 import { TagChip } from "./TagChip";
+import { BookmarkButton } from "./BookmarkButton";
 import styles from "./BookModal.module.css";
 
 interface Props {
@@ -167,6 +168,7 @@ export function BookModal({ book, onClose }: Props) {
         )}
 
         <div className={styles.links}>
+          <BookmarkButton isbn={b.isbn} variant="full" />
           {b.di && (
             <a
               className={`${styles.linkBtn} ${styles.douban}`}

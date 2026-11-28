@@ -19,7 +19,19 @@
   color: var(--text2); text-decoration: none;
   transition: all 0.15s;
 }
+.count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; margin-left: 6px; padding: 0 5px;
+  border-radius: 10px; font-size: .7rem; font-weight: 700;
+  background: #f59e0b; color: #fff;
+}
 .link:hover { color: var(--text); background: rgba(0,0,0,.04); }
 .active {
   color: var(--accent); background: rgba(37,99,235,.06);
+}
+@media (max-width: 640px) {
+  .inner { height: auto; min-height: 52px; gap: 8px; padding-top: 7px; padding-bottom: 7px; }
+  .brand { display: none; }
+  .links { width: 100%; justify-content: center; }
+  .link { padding: 6px 10px; }
 }
